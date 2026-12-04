@@ -1,5 +1,3 @@
-import { PROJECT_OVERRIDES } from './projectOverrides';
-
 export type CoverPalette = 'cream-red' | 'red-cream' | 'cobalt-cream' | 'black-cream';
 
 export interface CaseStudySection {
@@ -52,7 +50,7 @@ export interface ProjectVolume {
   screenshots?: { src: string; alt: string; caption: string }[];
 }
 
-export const PROJECT_VOLUMES_BASE: ProjectVolume[] = [
+export const PROJECT_VOLUMES: ProjectVolume[] = [
   {
     slug: 'paysure',
     volumeNumber: '01',
@@ -79,79 +77,38 @@ export const PROJECT_VOLUMES_BASE: ProjectVolume[] = [
     ],
     metricsCaption: 'Load-test context: 25 concurrent clients. These are reported project test results, not production payment benchmarks.',
     sections: [
-      {
-        id: 'the-problem',
-        numeral: '02',
-        title: 'The Problem',
-        marginNote: 'Primary tension: unstructured payment artifacts versus strict auditability.',
-        paragraphs: [
-          'Financial operations teams frequently review heterogeneous invoices, payment confirmations, and supporting correspondence where formatting varies widely across vendors. Purely rule-based parsers break on layout drift, while unconstrained model outputs introduce unacceptable ambiguity in financial accounting.',
-          'The central design question was how to extract structured claims from messy inputs while preserving deterministic verification guarantees and a clear audit trail for every decision.'
-        ]
-      },
-      {
-        id: 'system-architecture',
-        numeral: '03',
-        title: 'System Architecture',
-        marginNote: 'See Fig. 1.1 for boundary between stochastic extraction and deterministic validation.',
-        paragraphs: [
-          'The architecture separates the pipeline into three bounded layers: an ingestion and normalization layer that converts raw documents into canonical text spans with bounding coordinates, an extraction layer that maps spans to typed schema fields, and a verification layer that executes arithmetic and policy invariants.',
-          'Every extracted field retains a pointer back to its source span, ensuring reviewers can inspect the exact evidence behind a flag without re-reading an entire packet.'
-        ]
-      },
-      {
-        id: 'implementation-methodology',
-        numeral: '04',
-        title: 'Implementation and Methodology',
-        paragraphs: [
-          'Schemas are enforced at the boundary using strict runtime type validation so downstream logic never operates on malformed payloads. Prompt templates are versioned alongside schema definitions, enabling side-by-side comparison across prompt revisions.',
-          'Placeholder note: Insert specific model endpoints, dataset splits, or document preprocessing libraries used in your final build.'
-        ]
-      },
-      {
-        id: 'engineering-decisions',
-        numeral: '05',
-        title: 'Engineering Decisions',
-        marginNote: 'Deterministic math always supersedes generative estimation.',
-        paragraphs: [
-          'Arithmetic reconciliation (line-item sums, tax calculations, and duplicate invoice reference checks) was deliberately excluded from model inference and implemented as pure deterministic functions.',
-          'A confidence-threshold router directs low-certainty extractions directly to a human review queue rather than attempting repeated self-correction loops that inflate latency.'
-        ]
-      },
-      {
-        id: 'challenges-tradeoffs',
-        numeral: '06',
-        title: 'Challenges and Trade-offs',
-        paragraphs: [
-          'Strict schema enforcement reduces downstream error propagation but increases initial rejection rates when encountering unfamiliar document formats. Balancing graceful fallback parsing against strict rejection required iterative refinement on synthetic edge cases.',
-          'Latency versus thoroughness also emerged as a key trade-off: multi-pass verification improves clarity on ambiguous line items at the cost of slower interactive turnaround.'
-        ]
-      },
-      {
-        id: 'results-observations',
-        numeral: '07',
-        title: 'Results and Observations',
-        paragraphs: [
-          'Early prototypes demonstrated that surfacing source spans alongside structured outputs substantially shortens manual verification effort compared to displaying raw model classifications alone.',
-          'Placeholder note: Replace this paragraph with verified evaluation metrics, precision/recall observations, or latency benchmarks once finalized.'
-        ]
-      },
-      {
-        id: 'future-work',
-        numeral: '08',
-        title: 'Future Work',
-        paragraphs: [
-          'Future iterations aim to introduce active-learning feedback loops where reviewer corrections automatically populate regression test fixtures, along with calibrated uncertainty estimation across multi-page attachments.'
-        ]
-      },
-      {
-        id: 'references-source',
-        numeral: '09',
-        title: 'References and Source Code',
-        paragraphs: [
-          'All system diagrams, schema definitions, and modular pipeline components are maintained as an open engineering study. Links below point to the source tree and interactive walkthrough placeholders.'
-        ]
-      }
+      { id: 'why-built', numeral: '02', title: 'Why I Built It', paragraphs: [
+        'What happens when a payment succeeds but the server never receives confirmation? Retrying the request could charge the customer twice, while doing nothing could leave the payment unresolved.',
+        'I built PaySure to explore these problems and understand how reliable payment infrastructure handles failures, concurrency and uncertain transaction outcomes.',
+        'The project evolved into a platform with payment processing, processor routing, fault injection, automated recovery and operational monitoring.'
+      ] },
+      { id: 'how-it-works', numeral: '03', title: 'How It Works', paragraphs: [
+        'PaySure uses a state-machine-driven payment workflow for authorization, capture, cancellation and refunds. Invalid state transitions are rejected, and PostgreSQL transactions coordinate financial state changes.'
+      ] },
+      { id: 'system-architecture', numeral: '04', title: 'System Architecture', paragraphs: [
+        'A React and TypeScript frontend communicates with a FastAPI REST backend. The backend separates payment processing, reliability controls, chaos experiments and processor routing. PostgreSQL stores persistent payment state, while Prometheus and Grafana support local observability.',
+        'An offline machine learning pipeline remains separate from live routing.'
+      ] },
+      { id: 'engineering-features', numeral: '05', title: 'Key Engineering Features', paragraphs: [
+        'Idempotency controls prevent repeated logical operations from producing duplicate financial effects. PostgreSQL row-level locking coordinates concurrent requests, while atomic database transactions maintain consistency.',
+        'The reliability engine uses bounded retries, exponential backoff and jitter. Reconciliation handles uncertain processor outcomes instead of blindly repeating them.',
+        'Three simulated processors support round robin, lowest latency and reliability-aware routing. Circuit breakers isolate unhealthy processors and support controlled recovery.',
+        'The Chaos Lab tests outages, duplicate requests, lost responses and concurrent operations, with independent verification of persisted financial and state-transition invariants.',
+        'Prometheus metrics and Grafana dashboards track processor outcomes, latency, retries, recovery, circuit-breaker transitions and routing decisions in the local monitoring stack.'
+      ] },
+      { id: 'machine-learning', numeral: '06', title: 'Experimental Machine Learning', paragraphs: [
+        'The offline pipeline explores processor failure prediction using historical telemetry. Logistic Regression and XGBoost were evaluated with synthetic data, chronological splits and leakage checks. Logistic Regression was selected during the reported offline evaluation.',
+        'This component is experimental and is not integrated into live payment routing. I do not consider it to have improved production reliability or payment success rates.'
+      ] },
+      { id: 'challenges-tradeoffs', numeral: '07', title: 'Technical Challenges', paragraphs: [
+        'I focused on preventing duplicate financial effects, handling concurrent operations, recovering from unknown processor outcomes, designing safe processor failover, independently verifying fault-injection correctness and separating experimental ML from production behavior.'
+      ] },
+      { id: 'future-work', numeral: '08', title: 'Current Status and Future Improvements', paragraphs: [
+        'The platform demonstrates payment state transitions, fault handling, processor routing and monitoring. Future work may expand regression coverage and improve the offline evaluation workflow.'
+      ] },
+      { id: 'references-source', numeral: '09', title: 'Source Code', paragraphs: [
+        'The source repository and live application are linked near the project title.'
+      ] }
     ],
     toolsAndMethods: [
       { category: 'Language & Runtime', item: 'Python / TypeScript', purpose: 'Pipeline orchestration and typed boundary interfaces' },
@@ -161,22 +118,10 @@ export const PROJECT_VOLUMES_BASE: ProjectVolume[] = [
       { category: 'Persistence', item: 'Relational Ledger Store', purpose: 'Immutable audit trail and review state transitions' }
     ],
     references: [
-      { label: 'Source Repository', detail: 'github.com/sanyasrivastava/paysure (editable placeholder)', url: 'https://github.com/sanyasrivastava/paysure' },
-      { label: 'Interactive Prototype', detail: 'paysure-demo.example.com (editable placeholder)', url: 'https://paysure-demo.example.com' },
-      { label: 'Design Note', detail: 'Inspired by verifiable extraction patterns and human-in-the-loop audit interfaces.' }
+      { label: 'Source Repository', detail: 'github.com/sanyaa06/PaySure', url: 'https://github.com/sanyaa06/PaySure' },
+      { label: 'Live Application', detail: 'pay-sure.vercel.app', url: 'https://pay-sure.vercel.app/' }
     ],
-    screenshots: [
-      {
-        src: 'https://via.placeholder.com/800x400.png?text=PaySure+Screenshot+1',
-        alt: 'PaySure Interface Overview',
-        caption: 'The main interface of PaySure showing the document upload and status dashboard.'
-      },
-      {
-        src: 'https://via.placeholder.com/800x400.png?text=PaySure+Screenshot+2',
-        alt: 'PaySure Evidence Extraction',
-        caption: 'Highlighted evidence segments from a document with extracted data points.'
-      }
-    ]
+    screenshots: []
   },
   {
     slug: 'cable-ring',
@@ -193,8 +138,6 @@ export const PROJECT_VOLUMES_BASE: ProjectVolume[] = [
     diagramCaption:
       'Radial graph projection illustrating node degree constraints, primary ring closure, and minimum-cost chord selection.',
     githubUrl: 'https://github.com/sanyasrivastava/cable-ring',
-    demoUrl: 'https://cablering-demo.example.com',
-    demoNote: 'Placeholder repository and interactive solver links (replace with your live URLs).',
     abstract:
       'Cable Ring examines the combinatorial problem of designing fault-tolerant physical network topologies under strict cost and capacity constraints. Combining graph theory with mathematical programming, the project models how circular and chordal routing paths balance infrastructure expenditure against single-link failure resilience.',
     sections: [
@@ -223,8 +166,7 @@ export const PROJECT_VOLUMES_BASE: ProjectVolume[] = [
         numeral: '04',
         title: 'Implementation and Methodology',
         paragraphs: [
-          'Subtour elimination constraints are introduced lazily via callback separation rather than materializing all exponential subsets upfront. Local search neighborhoods (including 2-opt edge swaps and node relocation) refine initial feasible rings.',
-          'Placeholder note: Document your exact solver backend (e.g., OR-Tools, PuLP, SciPy, or custom C++/Python branch-and-bound) and benchmark datasets here.'
+          'Subtour elimination constraints are introduced lazily via callback separation rather than materializing all exponential subsets upfront. Local search neighborhoods, including 2-opt edge swaps and node relocation, refine initial feasible rings.'
         ]
       },
       {
@@ -251,8 +193,7 @@ export const PROJECT_VOLUMES_BASE: ProjectVolume[] = [
         numeral: '07',
         title: 'Results and Observations',
         paragraphs: [
-          'Visualizing intermediate iterations revealed how small perturbations in penalty weights shift topologies from elongated single loops into balanced multi-ring clusters.',
-          'Placeholder note: Add verified optimality gap tables, solver runtime curves, or cost-reduction figures from your experiments.'
+          'Visualizing intermediate iterations revealed how small perturbations in penalty weights shift topologies from elongated single loops into balanced multi-ring clusters.'
         ]
       },
       {
@@ -280,36 +221,17 @@ export const PROJECT_VOLUMES_BASE: ProjectVolume[] = [
       { category: 'Testing', item: 'Synthetic Spatial Benchmarks', purpose: 'Reproducible topology stress testing across seeds' }
     ],
     references: [
-      { label: 'Source Repository', detail: 'github.com/sanyasrivastava/cable-ring (editable placeholder)', url: 'https://github.com/sanyasrivastava/cable-ring' },
-      { label: 'Solver Sandbox', detail: 'cablering-demo.example.com (editable placeholder)', url: 'https://cablering-demo.example.com' },
-      { label: 'Literature Note', detail: 'Labbé, M. et al.: Ring Star Problem formulations and polyhedral relaxations.' }
+      { label: 'Source Repository', detail: 'github.com/sanyasrivastava/cable-ring', url: 'https://github.com/sanyasrivastava/cable-ring' }
     ],
-    metrics: [
-      { label: 'Optimality Gap', value: '0.0%' },
-      { label: 'Solver Time (MILP)', value: '45s' },
-      { label: 'Solver Time (Heuristic)', value: '3.2s' },
-      { label: 'Graph Size (nodes/edges)', value: '50/150' }
-    ],
-    screenshots: [
-      {
-        src: 'https://via.placeholder.com/800x400.png?text=Cable+Ring+Screenshot+1',
-        alt: 'Cable Ring Solver Interface',
-        caption: 'The main interface of the Cable Ring solver showing graph parameters and control options.'
-      },
-      {
-        src: 'https://via.placeholder.com/800x400.png?text=Cable+Ring+Screenshot+2',
-        alt: 'Cable Ring Topology Visualization',
-        caption: 'Interactive visualization of a cable ring topology with node and edge details.'
-      }
-    ]
+    screenshots: []
   },
   {
     slug: 'opportunity-iq',
     volumeNumber: '03',
     romanNumeral: 'Vol. III',
     title: 'Opportunity IQ',
-    subtitle: 'Exploring intelligent matching systems.',
-    category: 'Retrieval, Ranking & Matching Systems',
+    subtitle: 'Finding the right opportunities, not just more of them.',
+    category: 'Agentic AI, RAG, Backend Engineering, Automation',
     year: '2026',
     palette: 'cobalt-cream',
     diagramType: 'opportunityiq',
@@ -317,85 +239,37 @@ export const PROJECT_VOLUMES_BASE: ProjectVolume[] = [
     diagramTitle: 'Bipartite Vector Projection & Explainable Reranking',
     diagramCaption:
       'Dual-encoder candidate retrieval in shared embedding space followed by constraint filtering and transparent factor decomposition.',
-    githubUrl: 'https://github.com/sanyasrivastava/opportunity-iq',
-    demoUrl: 'https://opportunityiq-demo.example.com',
-    demoNote: 'Placeholder repository and live system links (ready for your production URLs).',
+    githubUrl: 'https://github.com/sanyaa06/Opportunity-IQ',
+    demoUrl: undefined,
     abstract:
-      'Opportunity IQ explores how semantic vector representations and structured domain constraints can work together to match candidates with complex opportunities. Instead of relying on opaque cosine similarity alone, the system decomposes relevance into inspectable capability, preference, and eligibility dimensions.',
+      'Opportunity IQ is a multi-agent job discovery and evaluation platform that helps candidates identify relevant opportunities using evidence from resumes, skills and experience. It combines job ingestion, retrieval-augmented generation and specialized AI agents to evaluate eligibility, fit and application priority.',
     sections: [
-      {
-        id: 'the-problem',
-        numeral: '02',
-        title: 'The Problem',
-        marginNote: 'Similarity is not suitability: dense embeddings blur hard eligibility constraints.',
-        paragraphs: [
-          'Naive embedding-based matching frequently ranks superficially similar profiles highly while violating hard structural constraints such as domain prerequisites, geographic availability, or experience thresholds.',
-          'Furthermore, presenting a bare similarity score gives users no insight into why an opportunity was surfaced or which skill gaps separated a near-match from a strong fit.'
-        ]
-      },
-      {
-        id: 'system-architecture',
-        numeral: '03',
-        title: 'System Architecture',
-        marginNote: 'Two-stage retrieval: broad recall over embeddings, precision via structured reranking.',
-        paragraphs: [
-          'The pipeline employs a two-stage retrieval and ranking architecture. Stage one performs fast approximate nearest-neighbor lookup across normalized profile and opportunity vectors. Stage two applies hard metadata filters and a multi-factor scoring function.',
-          'Each candidate match returns both an aggregate ordering and an itemized attribution breakdown showing aligned competencies and missing requirements.'
-        ]
-      },
-      {
-        id: 'implementation-methodology',
-        numeral: '04',
-        title: 'Implementation and Methodology',
-        paragraphs: [
-          'Documents are segmented into typed facets (core skills, project context, and domain constraints) prior to embedding so dense signals do not dilute critical keywords. Hybrid lexical-plus-dense retrieval rescues exact technical terms that embeddings sometimes smooth over.',
-          'Placeholder note: Insert specific vector index, embedding model, and backend framework details here.'
-        ]
-      },
-      {
-        id: 'engineering-decisions',
-        numeral: '05',
-        title: 'Engineering Decisions',
-        marginNote: 'Hybrid BM25 + dense scoring avoids vocabulary blind spots.',
-        paragraphs: [
-          'Pre-filtering hard eligibility predicates prior to final reranking prevents wasted computation and guarantees constraint satisfaction regardless of vector proximity.',
-          'Separating offline index construction from online query weighting allows ranking weights to be tuned without re-embedding the entire corpus.'
-        ]
-      },
-      {
-        id: 'challenges-tradeoffs',
-        numeral: '06',
-        title: 'Challenges and Trade-offs',
-        paragraphs: [
-          'Designing fair normalization across heterogeneous facets proved delicate: overly long profiles can accumulate spurious keyword overlap unless length normalization and facet caps are enforced.',
-          'Cold-start entries with sparse descriptions also required sensible fallback priors so new opportunities are not buried beneath verbose legacy listings.'
-        ]
-      },
-      {
-        id: 'results-observations',
-        numeral: '07',
-        title: 'Results and Observations',
-        paragraphs: [
-          'Decomposing match scores into human-readable rationales transformed user trust in qualitative walkthroughs, shifting interactions from skepticism toward actionable skill discovery.',
-          'Placeholder note: Document offline nDCG@k evaluations or user study findings when available.'
-        ]
-      },
-      {
-        id: 'future-work',
-        numeral: '08',
-        title: 'Future Work',
-        paragraphs: [
-          'Next steps include exploring counterfactual skill-gap recommendations ("which single capability unlocks the most adjacent roles?") and learning-to-rank weight calibration from anonymized interaction logs.'
-        ]
-      },
-      {
-        id: 'references-source',
-        numeral: '09',
-        title: 'References and Source Code',
-        paragraphs: [
-          'Retrieval pipelines, indexing scripts, and evaluation notebooks are organized in the linked repository.'
-        ]
-      }
+      { id: 'why-built', numeral: '02', title: 'Why I Built It', paragraphs: [
+        'Searching for internships made me realize how much time goes into finding relevant opportunities rather than applying to them.',
+        'I wanted to build a system that could discover listings, filter irrelevant roles and explain why a particular opportunity was worth pursuing. Opportunity IQ uses specialized AI agents supported by evidence retrieved from a candidate profile.'
+      ] },
+      { id: 'how-it-works', numeral: '03', title: 'How It Works', paragraphs: [
+        'The current architecture includes ingestion adapters for Greenhouse, Lever and LinkedIn. Job data is extracted and normalized, duplicate opportunities are handled through deduplication and orchestration, then three agents evaluate eligibility, fit and priority.',
+        'Candidate resumes and profiles are semantically chunked and embedded for retrieval. Relevant evidence is supplied to the evaluation agents instead of relying only on unsupported model judgments.'
+      ] },
+      { id: 'system-architecture', numeral: '04', title: 'System Architecture', paragraphs: [
+        'FastAPI provides the application backend. PostgreSQL stores structured application data, Redis caches evaluations to reduce repeated processing, and Qdrant stores candidate evidence for retrieval.',
+        'Hybrid retrieval and reranking are supplied architecture details whose implementation status may need confirmation. Earlier iterations included timezone-aware scheduling, cross-source deduplication and provider-level fault isolation.'
+      ] },
+      { id: 'engineering-features', numeral: '05', title: 'Key Engineering Features', paragraphs: [
+        'The Eligibility Agent evaluates strict requirements such as education, experience, location, visa restrictions and technical prerequisites.',
+        'The Fit Agent evaluates how candidate skills, projects, accomplishments and experience align with the role. The Priority Agent ranks opportunities according to strategic relevance and application value.',
+        'Private candidate resumes, profiles and generated outputs are excluded from Git tracking through .gitignore. This is a data-handling precaution, not a complete security system.'
+      ] },
+      { id: 'challenges', numeral: '06', title: 'Technical Challenges', paragraphs: [
+        'I am working through evaluating opportunities beyond keyword matching, grounding LLM reasoning in candidate evidence, normalizing multiple providers, detecting duplicate postings, separating eligibility from role fit, isolating provider failures and protecting private candidate information.'
+      ] },
+      { id: 'status', numeral: '07', title: 'Current Status and Future Improvements', paragraphs: [
+        'The GitHub repository contains the project source. Hybrid retrieval, reranking and all provider integrations should be distinguished by their implementation status as the project continues.'
+      ] },
+      { id: 'references-source', numeral: '08', title: 'Source Code', paragraphs: [
+        'The source repository is linked near the project title.'
+      ] }
     ],
     toolsAndMethods: [
       { category: 'Retrieval', item: 'Hybrid Dense + Lexical Search', purpose: 'Combining semantic recall with exact technical term matching' },
@@ -405,20 +279,59 @@ export const PROJECT_VOLUMES_BASE: ProjectVolume[] = [
       { category: 'Evaluation', item: 'Curated Golden Query Set', purpose: 'Qualitative ranking checks across edge-case profiles' }
     ],
     references: [
-      { label: 'Source Repository', detail: 'github.com/sanyasrivastava/opportunity-iq (editable placeholder)', url: 'https://github.com/sanyasrivastava/opportunity-iq' },
-      { label: 'Live System', detail: 'opportunityiq-demo.example.com (editable placeholder)', url: 'https://opportunityiq-demo.example.com' },
-      { label: 'Methodological Note', detail: 'Explores Reciprocal Rank Fusion (RRF) and interpretable facet weighting.' }
+      { label: 'Source Repository', detail: 'github.com/sanyaa06/Opportunity-IQ', url: 'https://github.com/sanyaa06/Opportunity-IQ' }
     ],
     metrics: [
-      { label: 'nDCG@10', value: '87.5%' },
-      { label: 'Precision@10', value: '90.0%' },
-      { label: 'Recall@10', value: '85.0%' },
-      { label: 'Latency', value: '75ms' }
-    ]
+      { value: '3', label: 'specialized AI evaluation agents' },
+      { value: '90%', label: 'reported duplicate reduction in earlier test runs' },
+      { value: '3', label: 'evaluation dimensions: eligibility, fit and priority' }
+    ],
+    metricsCaption: 'The duplicate reduction figure came from earlier test runs. It is not a verified production benchmark.',
+    screenshots: []
+  },
+  {
+    slug: 'fieldwork',
+    volumeNumber: '04',
+    romanNumeral: 'Vol. IV',
+    title: 'Employee Transfer & PC Logistics Automation',
+    subtitle: 'Automating enterprise workflows and inventory allocation at GAIL India.',
+    category: 'Software Engineering, Enterprise Automation, Constraint Optimization',
+    year: '2026',
+    palette: 'black-cream',
+    diagramType: 'fieldwork',
+    diagramNumber: 'Fig. 4.1',
+    diagramTitle: 'PDF Processing and Inventory Allocation',
+    diagramCaption: 'Editorial workflow connecting employee transfer PDFs, extraction, inventory data, geographic processing and shipment recommendations.',
+    githubUrl: '',
+    demoUrl: undefined,
+    abstract: 'During my internship at GAIL India, I developed a system to automate employee transfer document processing and computer inventory allocation across more than 50 locations. It extracts employee information from PDF transfer orders and recommends computer shipments based on inventory availability, employee requirements and geographic proximity.',
+    metrics: [
+      { value: '44 sec', label: 'automated batch processing time' },
+      { value: '3 to 4 hours', label: 'previous manual processing time' },
+      { value: '97.6%', label: 'reported extraction recall across 41 records' },
+      { value: '50+', label: 'locations covered geographically' }
+    ],
+    metricsCaption: 'Internship evaluation and benchmark results: 80 employee records across 4 PDFs, 20 recommended shipments across 18 routes. The reported processing-time reduction was approximately 99.6%. Recommended shipments were not necessarily physically executed.',
+    sections: [
+      { id: 'experience', numeral: '01', title: 'Experience', paragraphs: ['Software Engineering Intern', 'GAIL (India) Limited', 'Jaipur, India', 'June 2026 to July 2026'] },
+      { id: 'why-built', numeral: '02', title: 'Why I Built It', paragraphs: ['Employee transfers create a logistical challenge because computer inventory needs to be redistributed between locations.', 'The existing workflow involved manually reviewing transfer documents, identifying computer requirements and coordinating shipments between locations with surplus and insufficient inventory.', 'I worked with the BIS Department and plant operations teams to understand these requirements and develop an automated solution.'] },
+      { id: 'how-it-works', numeral: '03', title: 'How It Works', paragraphs: ['The system processes employee transfer PDFs, extracts structured employee and location records, combines them with inventory data and uses constraint optimization to recommend shipment allocations.'] },
+      { id: 'system-architecture', numeral: '04', title: 'System Architecture', paragraphs: ['Employee transfer PDFs enter an n8n workflow and a FastAPI backend. pdfplumber and Camelot extract structured records. The extracted data is combined with computer inventory, location surplus and deficit information, and location data from OpenCage.', 'Google OR-Tools CP-SAT generates computer shipment recommendations. Docker and Render support containerization and deployment.'] },
+      { id: 'engineering-features', numeral: '05', title: 'Key Engineering Features', paragraphs: ['n8n, pdfplumber and Camelot convert PDF information into structured records across document formats.', 'Google OR-Tools CP-SAT considers inventory availability, location deficits, employee requirements and geographic proximity. The exact mathematical objective and global optimality are not claimed beyond the implementation confirmed in the internship.', 'OpenCage geocoding includes failover mechanisms for geographic allocation decisions.'] },
+      { id: 'challenges', numeral: '06', title: 'Technical Challenges', paragraphs: ['The main challenges were extracting reliable information from unstructured PDFs, handling varied tables, translating operational requirements into constraints, allocating inventory across locations, handling geocoding failures and developing around real organizational requirements.'] },
+      { id: 'status', numeral: '07', title: 'Current Status', paragraphs: ['The internship project produced evaluated extraction and allocation results. These results describe the internship exercise and do not imply organization-wide deployment or physical execution of every recommended shipment.'] }
+    ],
+    toolsAndMethods: [
+      { category: 'Backend', item: 'Python, FastAPI', purpose: 'Document-processing APIs and shipment logic' },
+      { category: 'Automation', item: 'n8n, pdfplumber, Camelot', purpose: 'Workflow automation and PDF extraction' },
+      { category: 'Optimization', item: 'Google OR-Tools CP-SAT', purpose: 'Constraint-based shipment recommendations' },
+      { category: 'Geography', item: 'OpenCage', purpose: 'Geographic processing with failover' },
+      { category: 'Deployment', item: 'Docker, Render', purpose: 'Containerization and hosted service delivery' }
+    ],
+    references: [
+      { label: 'Organization', detail: 'GAIL (India) Limited' },
+      { label: 'Role', detail: 'Software Engineering Intern' }
+    ],
+    screenshots: []
   }
 ];
-
-export const PROJECT_VOLUMES: ProjectVolume[] = PROJECT_VOLUMES_BASE.map((project) => ({
-  ...project,
-  ...(PROJECT_OVERRIDES[project.slug] ?? {})
-}));

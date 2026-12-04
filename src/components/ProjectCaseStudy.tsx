@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, Copy, Check } from 'lucide-react';
 import type { ProjectVolume } from '../data/projects';
 import { PublicationCover } from './PublicationCover';
 import { TechnicalDiagram } from './TechnicalDiagram';
+import { ScreenshotGallery } from './ScreenshotGallery';
 
 interface ProjectCaseStudyProps {
   project: ProjectVolume;
@@ -314,6 +315,11 @@ export function ProjectCaseStudy({
           </section>
         </div>
       </div>
+
+      {/* Conditional Screenshot Gallery */}
+      {project.screenshots && project.screenshots.length > 0 && (
+        <ScreenshotGallery screenshots={project.screenshots} />
+      )}
 
       {/* Previous / Next Volume Footer Navigation */}
       <nav
