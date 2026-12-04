@@ -1,0 +1,6 @@
+{
+  "name": "Notes on Building Things.",
+  "description": "An independent engineering notebook and curated library of research publications, AI systems, and software architecture experiments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
