@@ -12,6 +12,7 @@ import { ProjectCaseStudy } from './components/ProjectCaseStudy';
 import { JournalEntry } from './components/JournalEntry';
 import { CVModal } from './components/CVModal';
 import { Footer } from './components/Footer';
+import { OpeningSequence } from './components/OpeningSequence';
 
 function parseSlugFromHash(): string | null {
   const hash = window.location.hash;
@@ -107,108 +108,112 @@ export default function App() {
                 transition={{ duration: 0.22 }}
               >
                 {/* HERO SECTION: Swiss Asymmetrical Composition */}
-                <section
-                  aria-labelledby="hero-headline"
-                  className="mx-auto max-w-[1240px] px-6 pt-10 pb-12 md:px-10 md:pt-14 md:pb-16"
-                >
-                  <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">
-                    {/* Left Column: Editorial Typography */}
-                    <div className="lg:col-span-7 flex flex-col justify-between">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                          <p className="font-mono text-xs text-[#D52232]">
-                            AI &amp; Software Engineering
-                          </p>
-                          <p className="inline-flex items-center gap-2 font-mono text-[11px] text-[#666666]">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#D52232]" aria-hidden="true" />
-                            Open to internships
-                          </p>
+                <OpeningSequence
+                  portfolio={
+                    <section
+                      aria-labelledby="hero-headline"
+                      className="mx-auto max-w-[1240px] px-6 pt-10 pb-12 md:px-10 md:pt-14 md:pb-16"
+                    >
+                      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">
+                        {/* Left Column: Editorial Typography */}
+                        <div className="lg:col-span-7 flex flex-col justify-between">
+                          <div>
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                              <p className="font-mono text-xs text-[#D52232]">
+                                AI &amp; Software Engineering
+                              </p>
+                              <p className="inline-flex items-center gap-2 font-mono text-[11px] text-[#666666]">
+                                <span className="h-1.5 w-1.5 rounded-full bg-[#D52232]" aria-hidden="true" />
+                                Open to internships
+                              </p>
+                            </div>
+
+                            <h1
+                              id="hero-headline"
+                              className="mt-4 font-serif text-5xl sm:text-6xl lg:text-[74px] font-normal tracking-tight leading-[0.98] text-[#171717]"
+                              style={{ textWrap: 'balance' }}
+                            >
+                              Hi, I'm Sanya. I like building things.
+                            </h1>
+
+                            <p className="mt-5 max-w-[42ch] font-serif text-2xl md:text-[27px] italic leading-[1.3] text-[#666666]">
+                              AI &amp; Software Engineering.
+                            </p>
+
+                            <div className="mt-7 border-t border-[#D6D6D6] pt-6 max-w-[56ch]">
+                              <p className="font-sans text-[15px] md:text-base leading-[1.7] text-[#171717]">
+                                I'm an Information Technology student at Manipal Institute of Technology, Bengaluru, interested in AI, backend engineering and building software that solves practical problems. I enjoy exploring how systems work and turning ideas into working applications.
+                              </p>
+                            </div>
+                          </div>
+
+                          {/* Recruiter-facing links */}
+                          <div className="mt-8 pt-5 border-t border-[#D6D6D6] flex flex-wrap items-center gap-x-7 gap-y-3 font-sans text-sm font-medium text-[#171717]">
+                            <button
+                              type="button"
+                              onClick={() => handleNavigateHome('selected-work')}
+                              className="editorial-link cursor-pointer whitespace-nowrap"
+                            >
+                              Projects ↓
+                            </button>
+                            <a
+                              href={AUTHOR_PROFILE.links.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="editorial-link whitespace-nowrap"
+                            >
+                              GitHub
+                            </a>
+                            <a
+                              href={AUTHOR_PROFILE.links.linkedin}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="editorial-link whitespace-nowrap"
+                            >
+                              LinkedIn
+                            </a>
+                            <button
+                              type="button"
+                              onClick={() => handleOpenCV('ai')}
+                              className="editorial-link cursor-pointer whitespace-nowrap"
+                            >
+                              Resume
+                            </button>
+                          </div>
                         </div>
 
-                        <h1
-                          id="hero-headline"
-                          className="mt-4 font-serif text-5xl sm:text-6xl lg:text-[74px] font-normal tracking-tight leading-[0.98] text-[#171717]"
-                          style={{ textWrap: 'balance' }}
-                        >
-                          Hi, I'm Sanya. I like building things.
-                        </h1>
-
-                        <p className="mt-5 max-w-[42ch] font-serif text-2xl md:text-[27px] italic leading-[1.3] text-[#666666]">
-                          AI &amp; Software Engineering.
-                        </p>
-
-                        <div className="mt-7 border-t border-[#D6D6D6] pt-6 max-w-[56ch]">
-                          <p className="font-sans text-[15px] md:text-base leading-[1.7] text-[#171717]">
-                            I'm a computer science student interested in how software and AI can solve practical problems. I enjoy moving from an idea to a working system, asking questions, learning the tools, writing the code, and improving the result.
-                          </p>
+                        {/* Right Column: Geometric Red-Grid SVG Plate */}
+                        <div className="lg:col-span-5 flex flex-col justify-center">
+                          <HeroArtwork />
                         </div>
                       </div>
 
-                      {/* Recruiter-facing links */}
-                      <div className="mt-8 pt-5 border-t border-[#D6D6D6] flex flex-wrap items-center gap-x-7 gap-y-3 font-sans text-sm font-medium text-[#171717]">
-                        <button
-                          type="button"
-                          onClick={() => handleNavigateHome('selected-work')}
-                          className="editorial-link cursor-pointer whitespace-nowrap"
-                        >
-                          Projects ↓
-                        </button>
-                        <a
-                          href={AUTHOR_PROFILE.links.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="editorial-link whitespace-nowrap"
-                        >
-                          GitHub
-                        </a>
-                        <a
-                          href={AUTHOR_PROFILE.links.linkedin}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="editorial-link whitespace-nowrap"
-                        >
-                          LinkedIn
-                        </a>
-                        <button
-                          type="button"
-                          onClick={() => handleOpenCV('ai')}
-                          className="editorial-link cursor-pointer whitespace-nowrap"
-                        >
-                          Resume
-                        </button>
+                      {/* Publication Index Strip below Hero Split */}
+                      <div className="mt-12 border-t border-b border-[#D6D6D6] py-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        {PROJECT_VOLUMES.map((vol) => (
+                          <button
+                            key={vol.slug}
+                            type="button"
+                            onClick={() => handleSelectProject(vol.slug)}
+                            className="group flex items-baseline justify-between gap-3 text-left cursor-pointer py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D52232]"
+                          >
+                            <div>
+                              <span className="font-mono text-[11px] text-[#D52232] tabular-nums">
+                                {vol.romanNumeral}
+                              </span>
+                              <span className="ml-2.5 font-serif text-lg text-[#171717] group-hover:text-[#D52232] transition-colors">
+                                {vol.title}
+                              </span>
+                            </div>
+                            <span className="font-mono text-[11px] text-[#666666] tabular-nums shrink-0">
+                              {vol.year} →
+                            </span>
+                          </button>
+                        ))}
                       </div>
-                    </div>
-
-                    {/* Right Column: Geometric Red-Grid SVG Plate */}
-                    <div className="lg:col-span-5 flex flex-col justify-center">
-                      <HeroArtwork />
-                    </div>
-                  </div>
-
-                  {/* Publication Index Strip below Hero Split */}
-                  <div className="mt-12 border-t border-b border-[#D6D6D6] py-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                    {PROJECT_VOLUMES.map((vol) => (
-                      <button
-                        key={vol.slug}
-                        type="button"
-                        onClick={() => handleSelectProject(vol.slug)}
-                        className="group flex items-baseline justify-between gap-3 text-left cursor-pointer py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D52232]"
-                      >
-                        <div>
-                          <span className="font-mono text-[11px] text-[#D52232] tabular-nums">
-                            {vol.romanNumeral}
-                          </span>
-                          <span className="ml-2.5 font-serif text-lg text-[#171717] group-hover:text-[#D52232] transition-colors">
-                            {vol.title}
-                          </span>
-                        </div>
-                        <span className="font-mono text-[11px] text-[#666666] tabular-nums shrink-0">
-                          {vol.year} →
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </section>
+                    </section>
+                  }
+                />
 
                 {/* SECTION I: SELECTED WORK, THE LIBRARY */}
                 <section
@@ -273,16 +278,40 @@ export default function App() {
                     <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
                       <div className="lg:col-span-6 space-y-5 max-w-[60ch]">
                         <p className="font-sans text-[15px] leading-[1.78] text-[#E5E5E5]">
-                          I'm a computer science student interested in how software and AI can solve practical problems. I enjoy moving from an idea to a working system, asking questions, learning the tools, writing the code, and improving the result.
+                          I'm an Information Technology undergraduate at Manipal Institute of Technology, Bengaluru.
                         </p>
                         <p className="font-sans text-[15px] leading-[1.78] text-[#E5E5E5]">
-                          My work spans applied AI, backend development, matching systems, and optimization. I care about readable code, clear interfaces, and building systems that are easy to understand and maintain.
+                          I'm particularly interested in artificial intelligence, backend engineering and software reliability. I enjoy working on projects that challenge me to learn something new, whether that's designing a reliable payment system, experimenting with AI agents or solving an optimization problem.
+                        </p>
+                        <p className="font-sans text-[15px] leading-[1.78] text-[#E5E5E5]">
+                          I like understanding how things work beyond the surface and exploring the engineering decisions that make software reliable and useful.
+                        </p>
+                        <p className="font-sans text-[15px] leading-[1.78] text-[#E5E5E5]">
+                          Outside of technology, I enjoy playing basketball and reading books.
+                        </p>
+                        <p className="font-sans text-[15px] leading-[1.78] text-[#E5E5E5]">
+                          I'm currently looking for internship opportunities where I can contribute to meaningful projects, learn from experienced engineers and grow as a developer.
                         </p>
                       </div>
 
                       <div className="lg:col-span-5 lg:col-start-8 border-t border-[#2E2E2E] pt-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
                         <h3 className="font-mono text-xs text-[#D52232]">
-                          Technical Skills
+                          Education
+                        </h3>
+                        <div className="mt-3 border-t border-b border-[#2E2E2E] py-4">
+                          <div className="font-serif text-xl text-[#FFFFFF]">
+                            Bachelor of Technology in Information Technology
+                          </div>
+                          <div className="mt-1 font-sans text-sm text-[#CCCCCC]">
+                            Manipal Institute of Technology, Bengaluru
+                          </div>
+                          <div className="mt-2 font-mono text-xs text-[#A3A3A3]">
+                            2024 to 2028 · Expected graduation: 2028
+                          </div>
+                        </div>
+
+                        <h3 className="mt-7 font-mono text-xs text-[#D52232]">
+                          Technical Interests
                         </h3>
                         <ul className="mt-4 divide-y divide-[#2E2E2E] border-t border-b border-[#2E2E2E]">
                           {AUTHOR_PROFILE.interests.map((interest, idx) => (
@@ -312,7 +341,7 @@ export default function App() {
                         {AUTHOR_PROFILE.timeline.map((item) => (
                           <div
                             key={item.period + item.role}
-                            className="py-5 grid grid-cols-1 gap-3 lg:grid-cols-12 lg:items-baseline"
+                            className="py-6 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start"
                           >
                             <div className="lg:col-span-3 font-mono text-xs text-[#A3A3A3] tabular-nums">
                               {item.period}
@@ -321,13 +350,51 @@ export default function App() {
                               <div className="font-serif text-2xl text-[#FFFFFF]">
                                 {item.role}
                               </div>
-                              <div className="mt-0.5 font-serif text-sm italic text-[#8C8C8C]">
+                              <div className="mt-0.5 font-serif text-base text-[#FFFFFF]">
                                 {item.context}
                               </div>
+                              {item.location && (
+                                <div className="mt-1 font-sans text-xs text-[#8C8C8C]">
+                                  {item.location}
+                                </div>
+                              )}
+                              {item.technologies && (
+                                <div className="mt-4 max-w-[32ch] font-mono text-[10px] leading-relaxed text-[#A3A3A3]">
+                                  {item.technologies}
+                                </div>
+                              )}
                             </div>
-                            <p className="lg:col-span-5 font-sans text-sm leading-relaxed text-[#CCCCCC]">
-                              {item.summary}
-                            </p>
+                            <div className="lg:col-span-5">
+                              <p className="font-sans text-sm leading-relaxed text-[#CCCCCC]">
+                                {item.summary}
+                              </p>
+                              {item.achievements && (
+                                <div className="mt-4 grid grid-cols-2 gap-4 border-t border-[#2E2E2E] pt-4">
+                                  <div>
+                                    <div className="font-serif text-2xl text-[#FFFFFF]">44 seconds</div>
+                                    <p className="mt-1 font-sans text-xs leading-relaxed text-[#A3A3A3]">
+                                      Batch processing time
+                                    </p>
+                                  </div>
+                                  <div>
+                                    <div className="font-serif text-2xl text-[#FFFFFF]">97.6%</div>
+                                    <p className="mt-1 font-sans text-xs leading-relaxed text-[#A3A3A3]">
+                                      Reported extraction recall across 41 records
+                                    </p>
+                                  </div>
+                                </div>
+                              )}
+                              {item.projectSlug && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleSelectProject(item.projectSlug!)}
+                                  className="mt-4 inline-flex items-center gap-1 border-b border-[#666666] pb-1 font-sans text-xs font-medium text-[#FFFFFF] hover:border-[#D52232] hover:text-[#D52232] transition-colors cursor-pointer"
+                                >
+                                  View project case study
+                                  <ArrowUpRight className="h-3.5 w-3.5" />
+                                </button>
+                              )}
+                            </div>
                           </div>
                         ))}
                       </div>

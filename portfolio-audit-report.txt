@@ -1,0 +1,71 @@
+PORTFOLIO READ-ONLY AUDIT REPORT
+
+| Section | File path and line number | Current content | Issue | Information required from me | Priority |
+|---|---|---|---|---|---|
+| Hero introduction | src/App.tsx:118-145 | "Hi, I'm Sanya..." and a short computer science introduction | Generic but usable; lacks school, location, interests or current role | Institution, location, degree year, or preferred revised summary | Medium |
+| Hero professional links | src/App.tsx:153-178 | GitHub, LinkedIn and Resume links | Personal profile URLs may be outdated or inconsistent with project repositories | Confirm final GitHub and LinkedIn usernames and URLs | High |
+| Resume behavior | src/components/CVModal.tsx:26-60,112-120 | Resume opens a modal and downloads a .txt file or browser print output | It does not provide an actual downloadable PDF resume | Supply PDF resume files or approve the existing text download | High |
+| Education | src/data/author.ts:87-98,148-159 | "University / Department of Computer Science (Editable)," degree expected 2028 | Clearly placeholder institution and degree details | Degree title, institution name, location and verified dates | Critical |
+| Generic internship | src/data/author.ts:61-68,103-105,164-166 | 2025 software engineering internship at "Engineering Organization (Vol. IV: Fieldwork)" | Generic employer context conflicts with the separate GAIL June-July 2026 internship | Confirm whether a 2025 internship existed, or remove it | Critical |
+| GAIL internship | src/data/projects.ts:293-330 | GAIL internship, June 2026 to July 2026 | Date consistency is plausible but organization-wide deployment is correctly caveated; no GitHub or demo asset is supplied | Confirm dates, team name, official title and whether a sanitized repository or approval exists | High |
+| GAIL GitHub links | src/data/projects.ts:295-306; src/components/ProjectCaseStudy.tsx:103-114; src/components/PublicationCover.tsx:309-315 | GAIL entry has githubUrl: '' | Shared project components may display a GitHub link with an empty destination | Confirm a public repository URL or whether project links should remain hidden | High |
+| Resume internship claims | src/data/author.ts:104-105,165-166 | 2025 internship with production backend and observability claims | Generic organization and technical claims are unconfirmed | Confirm employer, dates and actual responsibilities | Critical |
+| Resume project summaries | src/data/author.ts:112-132,169-192 | Resume summaries describe PaySure as document extraction and Opportunity IQ as dense retrieval | These conflict with the consolidated project descriptions | Confirm which project claims belong in the resumes | High |
+| Technical skills | src/data/author.ts:69-74,130-133,190-193; src/App.tsx:282-300 | Broad skills include Java/C++, PyTorch, CI/CD and several systems technologies | Some skills are not established elsewhere in the portfolio | Confirm exact skills to present and remove unsupported claims | Medium |
+| Contact information | src/data/author.ts:76-78 | Email sanyasrivastava1@gmail.com, generic profile usernames | Email should be confirmed; GitHub usernames differ between personal and project profiles | Confirm preferred public email, GitHub and LinkedIn URLs | High |
+| Personal GitHub link | src/data/author.ts:77; src/components/CVModal.tsx:151-153 | GitHub link uses sanyasrivastava | Project repositories use sanyaa06 | Confirm which GitHub account is authoritative | High |
+| LinkedIn link | src/data/author.ts:78 | linkedin.com/in/sanyasrivastava | URL may be incorrect or private; no automatic validation was performed | Supply the exact public LinkedIn profile URL | High |
+| Field Notes | src/data/fieldNotes.ts:9-79 | Five articles labeled as Working Inquiry, Active Reading and Notebook Entry | Content appears polished but may be sample or generated material presented as real observations | Confirm which articles are genuine and provide accurate dates or remove them | High |
+| Field Notes details | src/data/fieldNotes.ts:16-23,31-38,46-53,61-68,76-79 | Articles describe experiments and principles without source links or verification | Recruiters may interpret them as completed work or published research | Supply source links, experiment status or approved wording | Medium |
+| Footer | src/components/Footer.tsx:9-48 | Sanya Srivastava, AI & Software Engineering and First Edition · Issue 01 | Publication wording is generic and footer does not explain current availability | Confirm whether First Edition · Issue 01 should remain | Low |
+| Browser title | index.html:6-10 | "Notes on Building Things. | Engineering Notebook & Monograph Library" | Title and description emphasize a publication, not a personal portfolio | Supply preferred title and meta description | Medium |
+| Favicon | index.html:3-19 | No favicon link | Missing browser-tab branding | Supply favicon asset and desired icon | Medium |
+| SEO metadata | index.html:6-15; metadata.json:1-4 | No canonical URL, OG image or Twitter image; generic OG copy | Poor portfolio discovery and social preview | Supply production URL, OG image and social preview copy | Medium |
+| PaySure architecture claims | src/data/projects.ts:55-124 | 406 requests/sec, 338 ms p95, 82 tests, 3 processors | Metrics are explicitly qualified, but implementation and test details need confirmation | Confirm load-test source, test count and architecture details | High |
+| PaySure demo | src/data/projects.ts:68-69 | Live application URL pay-sure.vercel.app | Live application is supplied, but no demo video is expected | Confirm deployment remains public and URL is final | Medium |
+| PaySure repository | src/data/projects.ts:68,121-123 | GitHub sanyaa06/PaySure | Repository should be accessible and synchronized with described features | Confirm repository visibility and final URL | High |
+| Opportunity IQ metrics | src/data/projects.ts:229-290 | 3 agents, 90% duplicate reduction, 3 evaluation dimensions | Duplicate reduction is explicitly a test-run figure, but implementation status remains uncertain | Confirm metric source and which architecture features are implemented | High |
+| Opportunity IQ integrations | src/data/projects.ts:251-268 | Greenhouse, Lever and LinkedIn plus hybrid retrieval, reranking and Redis | Integration status is not fully confirmed; text carefully identifies this, but reviewers may still expect details | Confirm implemented integrations and architecture components | High |
+| Opportunity IQ repository | src/data/projects.ts:242,282 | GitHub sanyaa06/Opportunity-IQ | Repository visibility and synchronization should be confirmed | Confirm repository is public and URL is final | High |
+| Opportunity IQ demo | src/data/projects.ts:243 | demoUrl: undefined | Intentionally hidden | No asset required | Informational |
+| Cable Ring | src/data/projects.ts:127-226 | Detailed MILP, heuristics and graph claims | Listed as needing separate updates | Confirm verified implementation, repository, subtitle and metrics | High |
+| Cable Ring repository | src/data/projects.ts:140,226 | GitHub sanyasrivastava/cable-ring | URL may belong to an account different from project repositories | Confirm repository existence and account | High |
+| Empty screenshot sections | src/data/projects.ts:124,226,290,335 | All screenshot arrays are empty | Intentionally hidden; no visible empty section | No action required | Informational |
+
+CONSOLIDATED CHECKLIST
+
+Personal information
+- Full education details: degree name, institution, city or country, dates and graduation status.
+- Confirm or remove the 2025 generic engineering internship.
+- Confirm GAIL internship dates and employer team details.
+- Confirm whether GAIL project has any approval for public repository or assets.
+- Preferred public email address.
+- Preferred public GitHub account and exact LinkedIn URL.
+- Preferred location and whether to display it.
+
+Resume and career documents
+- One PDF resume for AI engineering.
+- One PDF resume for software engineering.
+- Updated employment and education text for the resume modal.
+- Confirmation of project claims currently in the AI and software CV documents.
+
+Project verification
+- PaySure repository visibility and live deployment status.
+- PaySure load-test conditions and source for all metrics.
+- Opportunity IQ repository visibility and implementation status.
+- Confirmed Opportunity IQ provider integrations and agent architecture.
+- Cable Ring repository and updated technical information.
+- GAIL public repository, screenshots or authorized assets if available.
+
+Content verification
+- Approve or remove all five Field Notes articles.
+- Confirm dates and whether working notes describe real work.
+- Review the resume modal for stale document extraction and retrieval claims.
+- Approve or revise the broad technical skills list.
+
+Browser and SEO assets
+- Preferred browser title and meta description.
+- Production website URL.
+- Favicon.
+- Social preview image.
+- Canonical URL and preview text.

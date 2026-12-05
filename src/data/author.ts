@@ -3,6 +3,10 @@ export interface TimelineEntry {
   role: string;
   context: string;
   summary: string;
+  location?: string;
+  achievements?: string[];
+  technologies?: string;
+  projectSlug?: string;
 }
 
 export interface CVDocument {
@@ -35,47 +39,45 @@ export interface CVDocument {
 
 export const AUTHOR_PROFILE = {
   name: 'Sanya Srivastava',
-  role: 'Computer Science Student, AI & Software Engineering',
-  location: 'Available for Internships & New Grad Roles · 2026',
+  role: 'AI & Software Engineering',
+  location: 'Bengaluru, India · Open to internships',
   bioParagraphs: [
-    'I am a Computer Science student drawn to the boundary where mathematical rigor meets practical software craft. My work focuses on artificial intelligence, intelligent systems, and the underlying engineering architecture that makes complex tools dependable.',
-    'Rather than viewing software and AI as separate disciplines, I treat intelligent behavior as a systems problem: how data flows, how models are constrained by deterministic invariants, and how interfaces communicate clarity to the people using them.'
+    "I'm an Information Technology undergraduate at Manipal Institute of Technology, Bengaluru.",
+    "I'm particularly interested in artificial intelligence, backend engineering and software reliability. I enjoy working on projects that challenge me to learn something new, whether that's designing a reliable payment system, experimenting with AI agents or solving an optimization problem.",
+    'I like understanding how things work beyond the surface and exploring the engineering decisions that make software reliable and useful.',
+    'Outside of technology, I enjoy playing basketball and reading books.',
+    "I'm currently looking for internship opportunities where I can contribute to meaningful projects, learn from experienced engineers and grow as a developer."
   ],
   interests: [
+    'Artificial intelligence',
     'Agentic AI',
-    'Intelligent systems',
     'Backend engineering',
-    'Software architecture',
-    'Mathematical optimization',
-    'Open-source software'
+    'Software reliability',
+    'Intelligent systems',
+    'Mathematical optimization'
   ],
   timeline: [
     {
-      period: '2026 - Present',
-      role: 'Independent Systems & AI Research',
-      context: 'Personal Monograph Series',
-      summary:
-        'Designing and documenting applied AI pipelines, constrained matching engines, and combinatorial optimization solvers.'
-    },
-    {
-      period: '2025',
+      period: 'June 2026 to July 2026',
       role: 'Software Engineering Intern',
-      context: 'Production Engineering Team (Vol. IV: Fieldwork)',
+      context: 'GAIL (India) Limited',
+      location: 'Jaipur, India',
       summary:
-        'Built and tested backend service workflows, enforced typed API contracts, and improved system observability across production deployments.'
-    },
-    {
-      period: '2024 - 2028',
-      role: 'B.S. in Computer Science (In Progress)',
-      context: 'Algorithms, Systems, Artificial Intelligence & Optimization',
-      summary:
-        'Focused coursework in machine learning, distributed systems, data structures, linear optimization, and software design.'
+        'Developed an employee transfer automation and PC logistics optimization system covering 50+ locations. Automated PDF document extraction and developed a constraint-based inventory allocation engine using Google OR-Tools CP-SAT.',
+      achievements: [
+        'Reduced batch processing time from 3–4 hours to 44 seconds.',
+        'Achieved a reported extraction recall of 97.6% across 41 evaluation records.',
+        'Processed 80 employee records across four PDF documents.',
+        'Generated 20 shipment recommendations across 18 routes.'
+      ],
+      technologies: 'Python, FastAPI, n8n, pdfplumber, Camelot, Google OR-Tools, Docker and Render.',
+      projectSlug: 'fieldwork'
     }
   ] as TimelineEntry[],
   links: {
     email: 'sanyasrivastava1@gmail.com',
-    github: 'https://github.com/sanyasrivastava',
-    linkedin: 'https://linkedin.com/in/sanyasrivastava'
+    github: 'https://github.com/sanyaa06',
+    linkedin: 'https://www.linkedin.com/in/sanya-srivastava-005335387/'
   }
 };
 
@@ -85,11 +87,11 @@ export const CV_DOCUMENTS: Record<'ai' | 'swe', CVDocument> = {
     title: 'Curriculum Vitae: AI Engineering',
     subtitle: 'Applied Artificial Intelligence, Agentic Workflows & Retrieval Systems',
     focusSummary:
-      'Computer Science student focusing on verifiable AI pipelines, hybrid retrieval architectures, structured LLM orchestration, and mathematical optimization.',
+      'Information Technology undergraduate focusing on verifiable AI pipelines, hybrid retrieval architectures, structured LLM orchestration, and mathematical optimization.',
     education: {
-      degree: 'Bachelor of Science in Computer Science (Expected 2028)',
-      institution: 'University / Department of Computer Science (Editable)',
-      period: '2024 - 2028',
+      degree: 'Bachelor of Technology in Information Technology',
+      institution: 'Manipal Institute of Technology, Bengaluru',
+      period: '2024 to 2028',
       coursework: [
         'Artificial Intelligence',
         'Machine Learning',
@@ -101,11 +103,12 @@ export const CV_DOCUMENTS: Record<'ai' | 'swe', CVDocument> = {
     experience: [
       {
         role: 'Software Engineering Intern',
-        organization: 'Engineering Organization (Vol. IV: Fieldwork)',
-        period: 'Summer 2025',
+        organization: 'GAIL (India) Limited',
+        period: 'June 2026 to July 2026',
         highlights: [
-          'Developed production backend services with strict schema validation, deterministic error handling, and structured observability.',
-          'Collaborated with senior engineers through design reviews, automated testing suites, and incremental production releases.'
+          'Developed employee transfer document processing and PC logistics allocation workflows across 50+ locations.',
+          'Automated PDF extraction and developed a constraint-based inventory allocation engine using Google OR-Tools CP-SAT.',
+          'Reported 44-second batch processing, 97.6% extraction recall across 41 records and 20 shipment recommendations across 18 routes.'
         ]
       }
     ],
@@ -146,11 +149,11 @@ export const CV_DOCUMENTS: Record<'ai' | 'swe', CVDocument> = {
     title: 'Curriculum Vitae: Software Engineering',
     subtitle: 'Backend Systems, Software Architecture & Full-Stack Engineering',
     focusSummary:
-      'Computer Science student specializing in reliable backend engineering, modular software architecture, typed APIs, and production-grade web systems.',
+      'Information Technology undergraduate specializing in reliable backend engineering, modular software architecture, typed APIs, and production-grade web systems.',
     education: {
-      degree: 'Bachelor of Science in Computer Science (Expected 2028)',
-      institution: 'University / Department of Computer Science (Editable)',
-      period: '2024 - 2028',
+      degree: 'Bachelor of Technology in Information Technology',
+      institution: 'Manipal Institute of Technology, Bengaluru',
+      period: '2024 to 2028',
       coursework: [
         'Data Structures & Algorithms',
         'Operating Systems',
@@ -162,11 +165,12 @@ export const CV_DOCUMENTS: Record<'ai' | 'swe', CVDocument> = {
     experience: [
       {
         role: 'Software Engineering Intern',
-        organization: 'Engineering Organization (Vol. IV: Fieldwork)',
-        period: 'Summer 2025',
+        organization: 'GAIL (India) Limited',
+        period: 'June 2026 to July 2026',
         highlights: [
-          'Engineered resilient backend endpoints and asynchronous workflows prioritizing idempotency, clear API contracts, and graceful fault handling.',
-          'Expanded automated unit and contract test coverage while instrumenting structured logging for production debugging.'
+          'Developed employee transfer document processing and PC logistics allocation workflows across 50+ locations.',
+          'Automated PDF extraction and developed a constraint-based inventory allocation engine using Google OR-Tools CP-SAT.',
+          'Reported 44-second batch processing, 97.6% extraction recall across 41 records and 20 shipment recommendations across 18 routes.'
         ]
       }
     ],

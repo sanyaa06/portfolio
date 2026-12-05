@@ -148,9 +148,9 @@ export function CVModal({ isOpen, track, onChangeTrack, onClose }: CVModalProps)
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-[#666666]">
               <span>{AUTHOR_PROFILE.links.email}</span>
               <span aria-hidden="true">·</span>
-              <span>github.com/sanyasrivastava</span>
+              <span>{AUTHOR_PROFILE.links.github.replace('https://', '')}</span>
               <span aria-hidden="true">·</span>
-              <span>linkedin.com/in/sanyasrivastava</span>
+              <span>{AUTHOR_PROFILE.links.linkedin.replace('https://', '')}</span>
             </div>
           </header>
 
