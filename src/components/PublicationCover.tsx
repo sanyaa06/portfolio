@@ -291,7 +291,7 @@ export function PublicationCover({
         <span className="font-sans text-xs text-[#666666] group-hover:text-[#171717] transition-colors">
           {project.category}
         </span>
-        <span className="font-mono text-[11px] text-[#D52232] opacity-80 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity shrink-0">
+        <span className="font-mono text-[11px] text-[#D52232] md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity shrink-0">
           Read →
         </span>
       </div>

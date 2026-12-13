@@ -85,6 +85,7 @@ export function Navigation({ activeView, onNavigateHome, onOpenCV }: NavigationP
             type="button"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
             onClick={() => setMobileOpen((prev) => !prev)}
             className="inline-flex md:hidden items-center justify-center border border-[#D6D6D6] p-2 text-[#171717] hover:border-[#171717] cursor-pointer min-h-[40px] min-w-[40px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D52232]"
           >
@@ -96,6 +97,7 @@ export function Navigation({ activeView, onNavigateHome, onOpenCV }: NavigationP
       {/* Mobile Drawer */}
       {mobileOpen && (
         <nav
+          id="mobile-navigation"
           aria-label="Mobile Navigation"
           className="border-t border-[#D6D6D6] bg-[#FFFFFF] px-6 py-4 md:hidden"
         >

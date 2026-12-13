@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { X, Download, Printer } from 'lucide-react';
 import { AUTHOR_PROFILE, CV_DOCUMENTS } from '../data/author';
 
@@ -10,13 +10,44 @@ interface CVModalProps {
 }
 
 export function CVModal({ isOpen, track, onChangeTrack, onClose }: CVModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (!isOpen) return;
+
+    const previouslyFocused = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    const dialog = dialogRef.current;
+    const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    dialog?.querySelector<HTMLElement>(focusableSelector)?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (e.key !== 'Tab' || !dialog) return;
+
+      const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(focusableSelector));
+      const first = focusable[0];
+      const last = focusable.at(-1);
+      if (!first || !last) return;
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus();
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -72,6 +103,7 @@ export function CVModal({ isOpen, track, onChangeTrack, onClose }: CVModalProps)
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
         className="relative w-full max-w-[860px] border border-[#171717] bg-[#FFFFFF] text-[#171717] p-6 md:p-10 my-4"
         onClick={(e) => e.stopPropagation()}
       >

@@ -21,7 +21,9 @@ export function EditorialHeading({
   return (
     <div className={`border-b ${ruleColor} pb-6`}>
       <div className="flex flex-wrap items-baseline justify-between gap-4">
-        <span className="font-mono text-xs text-[#D52232]">{chapter}</span>
+        <span className={`font-mono text-xs ${dark ? 'text-[#FF5964]' : 'text-[#D52232]'}`}>
+          {chapter}
+        </span>
         {annotation && (
           <span className={`font-mono text-xs ${annotationColor}`}>{annotation}</span>
         )}

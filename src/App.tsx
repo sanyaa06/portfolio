@@ -83,13 +83,19 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div id="top" className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#171717]">
+        <a
+          href="#main-content"
+          className="fixed left-4 top-4 z-[60] -translate-y-24 bg-[#171717] px-4 py-2 font-sans text-sm font-medium text-[#FFFFFF] transition-transform focus:translate-y-0 focus:outline-2 focus:outline-offset-2 focus:outline-[#D52232]"
+        >
+          Skip to main content
+        </a>
         <Navigation
           activeView={activeProject ? 'project' : 'home'}
           onNavigateHome={handleNavigateHome}
           onOpenCV={handleOpenCV}
         />
 
-        <main className="flex-1">
+        <main id="main-content" tabIndex={-1} className="flex-1">
           <AnimatePresence mode="wait">
             {activeProject ? (
               <ProjectCaseStudy
@@ -102,7 +108,7 @@ export default function App() {
             ) : (
               <motion.div
                 key="home"
-                initial={{ opacity: 0 }}
+                initial={false}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.22 }}
@@ -116,7 +122,7 @@ export default function App() {
                     >
                       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">
                         {/* Left Column: Editorial Typography */}
-                        <div className="lg:col-span-7 flex flex-col justify-between">
+                        <div className="lg:col-span-7 lg:min-w-0 flex flex-col justify-between">
                           <div>
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                               <p className="font-mono text-xs text-[#D52232]">
@@ -130,7 +136,7 @@ export default function App() {
 
                             <h1
                               id="hero-headline"
-                              className="mt-4 font-serif text-5xl sm:text-6xl lg:text-[74px] font-normal tracking-tight leading-[0.98] text-[#171717]"
+                              className="mt-4 font-serif text-[clamp(3rem,5.5vw,4.625rem)] font-normal tracking-tight leading-[0.98] text-[#171717]"
                               style={{ textWrap: 'balance' }}
                             >
                               Hi, I'm Sanya. I like building things.
@@ -183,7 +189,7 @@ export default function App() {
                         </div>
 
                         {/* Right Column: Geometric Red-Grid SVG Plate */}
-                        <div className="lg:col-span-5 flex flex-col justify-center">
+                        <div className="lg:col-span-5 lg:min-w-0 flex flex-col justify-center isolate">
                           <HeroArtwork />
                         </div>
                       </div>
@@ -295,7 +301,7 @@ export default function App() {
                       </div>
 
                       <div className="lg:col-span-5 lg:col-start-8 border-t border-[#2E2E2E] pt-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
-                        <h3 className="font-mono text-xs text-[#D52232]">
+                        <h3 className="font-mono text-xs text-[#FF5964]">
                           Education
                         </h3>
                         <div className="mt-3 border-t border-b border-[#2E2E2E] py-4">
@@ -310,7 +316,7 @@ export default function App() {
                           </div>
                         </div>
 
-                        <h3 className="mt-7 font-mono text-xs text-[#D52232]">
+                        <h3 className="mt-7 font-mono text-xs text-[#FF5964]">
                           Technical Interests
                         </h3>
                         <ul className="mt-4 divide-y divide-[#2E2E2E] border-t border-b border-[#2E2E2E]">
@@ -333,7 +339,7 @@ export default function App() {
 
                     {/* Concise Experience Timeline */}
                     <div id="experience" className="mt-12 border-t border-[#2E2E2E] pt-10 scroll-mt-24">
-                      <h3 className="font-mono text-xs text-[#D52232]">
+                      <h3 className="font-mono text-xs text-[#FF5964]">
                         Experience
                       </h3>
 
@@ -388,7 +394,7 @@ export default function App() {
                                 <button
                                   type="button"
                                   onClick={() => handleSelectProject(item.projectSlug!)}
-                                  className="mt-4 inline-flex items-center gap-1 border-b border-[#666666] pb-1 font-sans text-xs font-medium text-[#FFFFFF] hover:border-[#D52232] hover:text-[#D52232] transition-colors cursor-pointer"
+                                  className="mt-4 inline-flex items-center gap-1 border-b border-[#666666] pb-1 font-sans text-xs font-medium text-[#FFFFFF] hover:border-[#FF5964] hover:text-[#FF5964] transition-colors cursor-pointer"
                                 >
                                   View project case study
                                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -407,7 +413,7 @@ export default function App() {
                     >
                       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
                         <div className="lg:col-span-6">
-                          <span className="font-mono text-xs text-[#D52232]">
+                          <span className="font-mono text-xs text-[#FF5964]">
                             Curriculum Vitae &amp; Correspondence
                           </span>
                           <h3 className="mt-2 font-serif text-3xl md:text-4xl font-normal text-[#FFFFFF]">
@@ -423,15 +429,15 @@ export default function App() {
                             <button
                               type="button"
                               onClick={() => handleOpenCV('ai')}
-                              className="inline-flex items-center gap-2 border-b border-[#D52232] pb-1 text-[#FFFFFF] hover:text-[#D52232] transition-colors cursor-pointer whitespace-nowrap"
+                              className="inline-flex items-center gap-2 border-b border-[#FF5964] pb-1 text-[#FFFFFF] hover:text-[#FF5964] transition-colors cursor-pointer whitespace-nowrap"
                             >
-                              <FileText className="h-3.5 w-3.5 text-[#D52232]" />
+                              <FileText className="h-3.5 w-3.5 text-[#FF5964]" />
                               <span>AI Engineering CV</span>
                             </button>
                             <button
                               type="button"
                               onClick={() => handleOpenCV('swe')}
-                              className="inline-flex items-center gap-2 border-b border-[#666666] pb-1 text-[#FFFFFF] hover:text-[#D52232] hover:border-[#D52232] transition-colors cursor-pointer whitespace-nowrap"
+                              className="inline-flex items-center gap-2 border-b border-[#666666] pb-1 text-[#FFFFFF] hover:text-[#FF5964] hover:border-[#FF5964] transition-colors cursor-pointer whitespace-nowrap"
                             >
                               <FileText className="h-3.5 w-3.5" />
                               <span>Software Engineering CV</span>
