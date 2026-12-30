@@ -1,3 +1,5 @@
+import { ExhibitionPlate } from './components/ExhibitionPlate';
+import { Playground } from './components/Playground';
 import { useEffect, useState } from 'react';
 import { MotionConfig, motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, FileText } from 'lucide-react';
@@ -37,7 +39,7 @@ export default function App() {
       const slug = parseSlugFromHash();
       setSelectedSlug(slug);
       if (slug) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       }
     };
     window.addEventListener('hashchange', onHashChange);
@@ -47,7 +49,7 @@ export default function App() {
   const handleSelectProject = (slug: string) => {
     window.location.hash = `#/volume/${slug}`;
     setSelectedSlug(slug);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   };
 
   const handleNavigateHome = (sectionId?: string) => {
@@ -56,18 +58,18 @@ export default function App() {
       setSelectedSlug(null);
       if (sectionId && sectionId !== 'top') {
         setTimeout(() => {
-          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+          document.getElementById(sectionId)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
         }, 120);
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       }
       return;
     }
 
     if (!sectionId || sectionId === 'top') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     } else {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     }
   };
 
@@ -113,14 +115,15 @@ export default function App() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.22 }}
               >
-                {/* HERO SECTION: Swiss Asymmetrical Composition */}
+                {/* HERO SECTION: Exhibition plate and author introduction */}
                 <OpeningSequence
                   portfolio={
                     <section
                       aria-labelledby="hero-headline"
-                      className="mx-auto max-w-[1240px] px-6 pt-10 pb-12 md:px-10 md:pt-14 md:pb-16"
+                      className="mx-auto max-w-[1550px] px-[5vw] pb-12 md:pb-16"
                     >
-                      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">
+                      <ExhibitionPlate />
+                      <div className="grid grid-cols-1 gap-10 border-t border-silver pt-8 lg:grid-cols-12 lg:items-center">
                         {/* Left Column: Editorial Typography */}
                         <div className="lg:col-span-7 lg:min-w-0 flex flex-col justify-between">
                           <div>
@@ -129,19 +132,14 @@ export default function App() {
                                 AI &amp; Software Engineering
                               </p>
                               <p className="inline-flex items-center gap-2 font-mono text-[11px] text-[#666666]">
-                                <span className="h-1.5 w-1.5 rounded-full bg-[#D52232]" aria-hidden="true" />
+                                <span className="h-1.5 w-1.5 rounded-full bg-orchid" aria-hidden="true" />
                                 Open to internships
                               </p>
                             </div>
 
-                            <h1
-                              id="hero-headline"
-                              className="mt-4 font-serif text-[clamp(3rem,5.5vw,4.625rem)] font-normal tracking-tight leading-[0.98] text-[#171717]"
-                              style={{ textWrap: 'balance' }}
-                            >
+                            <h2 className="mt-5 font-serif text-4xl tracking-tight md:text-5xl">
                               Hi, I'm Sanya. I like building things.
-                            </h1>
-
+                            </h2>
                             <p className="mt-5 max-w-[42ch] font-serif text-2xl md:text-[27px] italic leading-[1.3] text-[#666666]">
                               AI &amp; Software Engineering.
                             </p>
@@ -188,7 +186,7 @@ export default function App() {
                           </div>
                         </div>
 
-                        {/* Right Column: Geometric Red-Grid SVG Plate */}
+                        {/* Shuffling publication stack */}
                         <div className="lg:col-span-5 lg:min-w-0 flex flex-col justify-center isolate">
                           <HeroArtwork />
                         </div>
@@ -264,6 +262,8 @@ export default function App() {
                     ))}
                   </div>
                 </section>
+
+                <Playground />
 
                 {/* SECTION III: ABOUT THE AUTHOR & CV (Contrasting Charcoal Editorial Section) */}
                 <section

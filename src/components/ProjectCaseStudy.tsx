@@ -1,3 +1,4 @@
+import { CelestialArt } from './CelestialArt';
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowUpRight, Copy, Check } from 'lucide-react';
@@ -48,14 +49,14 @@ export function ProjectCaseStudy({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 font-sans text-xs font-medium text-[#171717] hover:text-[#D52232] transition-colors cursor-pointer py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D52232]"
+          className="inline-flex items-center gap-2 font-sans text-xs font-medium text-[#171717] hover:text-orchid transition-colors cursor-pointer py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D52232]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Return to Library</span>
         </button>
 
         <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs text-[#666666]">
-          <span className="text-[#D52232] font-medium tabular-nums">
+          <span className="text-orchid font-medium tabular-nums">
             Volume {project.volumeNumber}
           </span>
           <span aria-hidden="true">·</span>
@@ -67,11 +68,17 @@ export function ProjectCaseStudy({
 
       {/* Two-Column Editorial Introduction */}
       <header className="border-b border-[#D6D6D6] py-10 md:py-14">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-          {/* Left Column: Volume Number, Title, Subtitle, Abstract, GitHub & Demo Links */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="relative mx-auto w-[65%] max-w-[350px] lg:col-span-5 lg:w-[78%] py-5">
+            <div className="rotate-6">
+              <PublicationCover project={project} displayOnly />
+            </div>
+            <CelestialArt object="butterfly" className="absolute -top-5 -right-[13%] w-[31%] -rotate-12"/>
+            <span aria-hidden="true" className="book-orbit"/>
+          </div>
           <div className="lg:col-span-7 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-3 font-mono text-xs text-[#D52232]">
+              <div className="flex items-center gap-3 font-mono text-xs text-orchid">
                 <span>{project.romanNumeral}</span>
                 <span aria-hidden="true" className="text-[#D6D6D6]">/</span>
                 <span className="text-[#666666] tabular-nums">
@@ -80,7 +87,7 @@ export function ProjectCaseStudy({
               </div>
 
               <h1
-                className="mt-3 font-serif text-5xl md:text-6xl font-normal tracking-tight leading-[1.03] text-[#171717]"
+                className="mt-3 font-serif text-5xl md:text-7xl font-normal tracking-tight leading-[1.03] text-[#171717]"
                 style={{ textWrap: 'balance' }}
               >
                 {project.title}
@@ -91,7 +98,7 @@ export function ProjectCaseStudy({
               </p>
 
               <div className="mt-7 border-t border-[#D6D6D6] pt-6 max-w-[62ch]">
-                <span className="font-mono text-[11px] text-[#D52232]">
+                <span className="font-mono text-[11px] text-orchid">
                   01 · Abstract
                 </span>
                 <p className="editorial-dropcap mt-3 font-sans text-[15px] md:text-base leading-[1.75] text-[#171717]">
@@ -100,24 +107,36 @@ export function ProjectCaseStudy({
               </div>
             </div>
 
-            {/* GitHub & Live Demo as crisp underlined text links */}
+            {project.metrics && (
+              <div className="mt-5 border-t border-silver pt-4">
+                <dl className="flex flex-wrap gap-y-4">
+                  {project.metrics.map(metric => (
+                    <div key={metric.label} className="flex flex-col-reverse justify-end flex-1 min-w-28 px-3 first:pl-0 border-l first:border-0 border-silver">
+                      <dt className="text-xs leading-snug text-iris">{metric.label}</dt>
+                      <dd className="font-serif text-2xl">{metric.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-3 text-xs text-iris">{project.metricsCaption}</p>
+              </div>
+            )}
             <div className="mt-8 border-t border-[#D6D6D6] pt-5 flex flex-col gap-3">
               <div className="flex flex-wrap items-center gap-7 font-sans text-sm font-medium text-[#171717]">
-                <a
+                {project.githubUrl && <a
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-link"
+                  className="inline-flex items-center gap-2 rounded-lg border px-5 py-2 font-serif text-lg hover:shadow-md"
                 >
                   <span>GitHub Repository</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                </a>}
                 {project.demoUrl && (
                   <a
                     href={project.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-link"
+                    className="inline-flex items-center gap-2 rounded-lg bg-moon text-white px-5 py-2 font-serif text-lg"
                   >
                     <span>Live Demo</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -126,11 +145,11 @@ export function ProjectCaseStudy({
                 <button
                   type="button"
                   onClick={handleCopyCitation}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs font-normal text-[#666666] hover:text-[#D52232] cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs font-normal text-[#666666] hover:text-orchid cursor-pointer transition-colors"
                 >
                   {copiedNotice ? (
                     <>
-                      <Check className="h-3 w-3 text-[#D52232]" />
+                      <Check className="h-3 w-3 text-orchid" />
                       <span>Citation copied</span>
                     </>
                   ) : (
@@ -149,16 +168,6 @@ export function ProjectCaseStudy({
             </div>
           </div>
 
-          {/* Right Column: Prominent Publication Cover Artwork */}
-          <div className="lg:col-span-4 lg:col-start-9">
-            <div className="max-w-[340px] lg:max-w-none mx-auto">
-              <PublicationCover project={project} displayOnly />
-              <div className="mt-2.5 flex items-center justify-between font-mono text-[11px] text-[#666666]">
-                <span>Cover Edition · {project.romanNumeral}</span>
-                <span>{project.year}</span>
-              </div>
-            </div>
-          </div>
         </div>
       </header>
 
@@ -171,14 +180,22 @@ export function ProjectCaseStudy({
         <aside className="lg:col-span-3">
           <div className="lg:sticky lg:top-24 border-t border-[#D6D6D6] pt-4">
             <span className="font-mono text-xs text-[#666666]">Contents</span>
-            <ol className="mt-3.5 space-y-2 font-sans text-xs">
+            <ol className="mt-3.5 space-y-2 font-sans text-xs" onClick={event => {
+              const link = (event.target as Element).closest('a');
+              if (!link) return;
+              event.preventDefault();
+              const section = document.getElementById(link.hash.slice(1));
+              section?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+              section?.setAttribute('tabindex','-1');
+              section?.focus({preventScroll:true});
+            }}>
               {project.sections.map((sec) => (
                 <li key={sec.id}>
                   <a
                     href={`#${sec.id}`}
-                    className="group flex items-baseline gap-2.5 text-[#666666] hover:text-[#D52232] transition-colors"
+                    className="group flex items-baseline gap-2.5 text-[#666666] hover:text-orchid transition-colors"
                   >
-                    <span className="font-mono text-[11px] text-[#D52232] tabular-nums">
+                    <span className="font-mono text-[11px] text-orchid tabular-nums">
                       {sec.numeral}
                     </span>
                     <span className="nav-link">{sec.title}</span>
@@ -188,15 +205,16 @@ export function ProjectCaseStudy({
               <li>
                 <a
                   href="#tools-and-methods"
-                  className="group flex items-baseline gap-2.5 text-[#666666] hover:text-[#D52232] transition-colors"
+                  className="group flex items-baseline gap-2.5 text-[#666666] hover:text-orchid transition-colors"
                 >
-                  <span className="font-mono text-[11px] text-[#D52232] tabular-nums">
+                  <span className="font-mono text-[11px] text-orchid tabular-nums">
                     10
                   </span>
                   <span className="nav-link">Tools &amp; Methods</span>
                 </a>
               </li>
             </ol>
+            <CelestialArt object="nova" className="hidden lg:block w-32 mt-12 opacity-75"/>
           </div>
         </aside>
 
@@ -211,7 +229,7 @@ export function ProjectCaseStudy({
               <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
                 <div className="md:col-span-8 max-w-[65ch]">
                   <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs font-medium text-[#D52232] tabular-nums">
+                    <span className="font-mono text-xs font-medium text-orchid tabular-nums">
                       {section.numeral}
                     </span>
                     <h2 className="font-serif text-2xl md:text-3xl font-normal text-[#171717]">
@@ -234,7 +252,7 @@ export function ProjectCaseStudy({
                 <div className="md:col-span-4 md:pt-10">
                   {section.marginNote && (
                     <aside className="border-t border-[#D6D6D6] pt-3">
-                      <span className="font-mono text-[11px] text-[#D52232]">
+                      <span className="font-mono text-[11px] text-orchid">
                         Note
                       </span>
                       <p className="mt-1 font-sans text-xs leading-relaxed text-[#666666]">
@@ -283,7 +301,7 @@ export function ProjectCaseStudy({
           {/* Tools & Methods Section */}
           <section id="tools-and-methods" className="py-8 scroll-mt-24">
             <div className="flex items-baseline gap-3">
-              <span className="font-mono text-xs font-medium text-[#D52232] tabular-nums">
+              <span className="font-mono text-xs font-medium text-orchid tabular-nums">
                 10
               </span>
               <h2 className="font-serif text-2xl md:text-3xl font-normal text-[#171717]">
@@ -336,7 +354,7 @@ export function ProjectCaseStudy({
               <span className="font-mono text-xs text-[#666666]">
                 ← Previous Volume
               </span>
-              <div className="mt-1 font-serif text-2xl text-[#171717] group-hover:text-[#D52232] transition-colors">
+              <div className="mt-1 font-serif text-2xl text-[#171717] group-hover:text-orchid transition-colors">
                 Vol. {prevProject.volumeNumber}: {prevProject.title}
               </div>
             </button>
@@ -347,7 +365,7 @@ export function ProjectCaseStudy({
               className="group text-left cursor-pointer"
             >
               <span className="font-mono text-xs text-[#666666]">← Index</span>
-              <div className="mt-1 font-serif text-2xl text-[#171717] group-hover:text-[#D52232] transition-colors">
+              <div className="mt-1 font-serif text-2xl text-[#171717] group-hover:text-orchid transition-colors">
                 Return to Complete Library
               </div>
             </button>
@@ -364,7 +382,7 @@ export function ProjectCaseStudy({
               <span className="font-mono text-xs text-[#666666]">
                 Next Volume →
               </span>
-              <div className="mt-1 font-serif text-2xl text-[#171717] group-hover:text-[#D52232] transition-colors">
+              <div className="mt-1 font-serif text-2xl text-[#171717] group-hover:text-orchid transition-colors">
                 Vol. {nextProject.volumeNumber}: {nextProject.title}
               </div>
             </button>
@@ -377,7 +395,7 @@ export function ProjectCaseStudy({
               <span className="font-mono text-xs text-[#666666]">
                 Library Index →
               </span>
-              <div className="mt-1 font-serif text-2xl text-[#171717] group-hover:text-[#D52232] transition-colors">
+              <div className="mt-1 font-serif text-2xl text-[#171717] group-hover:text-orchid transition-colors">
                 Explore All Volumes
               </div>
             </button>

@@ -1,3 +1,4 @@
+import { CelestialArt } from './CelestialArt';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useReducedMotion } from 'motion/react';
 
@@ -53,9 +54,9 @@ function ScratchText({ progress }: { progress: number }) {
     };
   }, []);
 
-  const stroke1 = lerp(progress, 0.18, 0.27);
-  const stroke2 = lerp(progress, 0.21, 0.30);
-  const stroke3 = lerp(progress, 0.24, 0.34);
+  const stroke1 = lerp(progress, 0.115, 0.18);
+  const stroke2 = lerp(progress, 0.145, 0.20);
+  const stroke3 = lerp(progress, 0.165, 0.22);
 
   return (
     <span ref={wrapperRef} className="relative inline-block max-w-full">
@@ -69,9 +70,9 @@ function ScratchText({ progress }: { progress: number }) {
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          <path d="M 10 48 C 210 27, 340 64, 515 43 C 688 28, 830 58, 990 38" fill="none" stroke="#D52232" strokeWidth="13" strokeLinecap="round" strokeDasharray="1000" strokeDashoffset={1000 * (1 - stroke1)} />
-          <path d="M 28 59 C 205 43, 374 70, 548 53 C 710 40, 840 67, 972 51" fill="none" stroke="#D52232" strokeWidth="9" strokeLinecap="round" strokeDasharray="1000" strokeDashoffset={1000 * (1 - stroke2)} />
-          <path d="M 52 35 C 238 20, 408 43, 588 31 C 746 21, 865 39, 954 29" fill="none" stroke="#D52232" strokeWidth="7" strokeLinecap="round" strokeDasharray="1000" strokeDashoffset={1000 * (1 - stroke3)} />
+          <path d="M 10 48 C 210 27, 340 64, 515 43 C 688 28, 830 58, 990 38" fill="none" stroke="#9f3469" strokeWidth="13" strokeLinecap="round" strokeDasharray="1000" strokeDashoffset={1000 * (1 - stroke1)} />
+          <path d="M 28 59 C 205 43, 374 70, 548 53 C 710 40, 840 67, 972 51" fill="none" stroke="#9f3469" strokeWidth="9" strokeLinecap="round" strokeDasharray="1000" strokeDashoffset={1000 * (1 - stroke2)} />
+          <path d="M 52 35 C 238 20, 408 43, 588 31 C 746 21, 865 39, 954 29" fill="none" stroke="#9f3469" strokeWidth="7" strokeLinecap="round" strokeDasharray="1000" strokeDashoffset={1000 * (1 - stroke3)} />
         </svg>
       ))}
     </span>
@@ -84,6 +85,7 @@ export function OpeningSequence({ portfolio }: OpeningSequenceProps) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    if (shouldReduceMotion) return;
     let frameId = 0;
 
     const updateProgress = () => {
@@ -92,8 +94,8 @@ export function OpeningSequence({ portfolio }: OpeningSequenceProps) {
         if (!trackRef.current) return;
 
         const rect = trackRef.current.getBoundingClientRect();
-        const trackTop = rect.top + window.scrollY;
-        const distance = Math.max(1, trackRef.current.offsetHeight - window.innerHeight);
+        const trackTop = rect.top + window.scrollY - 72;
+        const distance = Math.max(1, trackRef.current.offsetHeight - (trackRef.current.firstElementChild?.clientHeight ?? window.innerHeight));
 
         setProgress(clamp((window.scrollY - trackTop) / distance));
       });
@@ -108,17 +110,20 @@ export function OpeningSequence({ portfolio }: OpeningSequenceProps) {
       window.removeEventListener('scroll', updateProgress);
       window.removeEventListener('resize', updateProgress);
     };
-  }, []);
+  }, [shouldReduceMotion]);
 
   if (shouldReduceMotion) {
     return (
       <>
-        <section aria-label="Introduction" className="flex min-h-[100svh] items-center justify-center bg-[#FFFFFF] px-5 text-center">
+        <section aria-label="Introduction" className="flex min-h-[90svh] flex-col gap-5 items-center justify-center px-5 text-center font-serif text-3xl">
           <p className="max-w-[12ch] font-serif text-[clamp(2.35rem,10.5vw,5.375rem)] leading-[1.04] tracking-tight text-[#171707]">
-            Hi, I'm Sanya.<br />I like building things.
+            Hi, I'm Sanya.<br /><s>I like building things.</s>
           </p>
+          <p className="italic text-orchid">Okay, scratch that.</p>
+          <p>Building is getting easier.<br/>Being original isn't.</p>
+          <p>I like to think differently.<br/>Then build accordingly.</p>
         </section>
-        <div id="portfolio-hero" className="relative isolate bg-[#FFFFFF]">
+        <div id="portfolio-hero" className="relative isolate scroll-mt-18 bg-[#FFFFFF]">
           {portfolio}
         </div>
       </>
@@ -154,7 +159,7 @@ export function OpeningSequence({ portfolio }: OpeningSequenceProps) {
           ? 1 - lerp(progress, 0.84, 0.92)
           : 0;
 
-  const annotationOpacity = progress >= 0.16 && progress < 0.26
+  const annotationOpacity = progress >= 0.16 && progress < 0.22
     ? lerp(progress, 0.16, 0.22)
     : progress >= 0.22 && progress < 0.30
       ? 1 - lerp(progress, 0.22, 0.30)
@@ -163,14 +168,25 @@ export function OpeningSequence({ portfolio }: OpeningSequenceProps) {
   return (
     <>
       <div ref={trackRef} className="opening-sequence relative isolate h-[300svh] md:h-[300vh]">
-        <div className="sticky top-0 h-[100svh] h-[100dvh] overflow-hidden bg-[#FFFFFF]">
+        <div className="sticky top-[72px] h-[calc(100svh-72px)] overflow-hidden bg-[#FFFFFF]">
+          <div aria-hidden="true" className="opening-art" style={{ opacity: 1 - lerp(progress, .84, .96) }}>
+            <div className="opening-ribbon" style={{transform: `translateY(${-12*progress}%) rotate(${-16+32*progress}deg)`}}>
+              <CelestialArt object="ribbon" priority />
+            </div>
+            <div className="opening-nova" style={{transform: `rotate(${progress*70-12}deg) scale(${1-.18*Math.sin(progress*Math.PI)})`}}>
+              <CelestialArt object="nova" priority />
+            </div>
+            <div className="opening-wing" style={{transform: `translateY(${-50*progress}%) rotate(${progress*45-16}deg)`}}>
+              <CelestialArt object="butterfly" />
+            </div>
+          </div>
           <a
             href="#portfolio-hero"
             onClick={(event) => {
               event.preventDefault();
               document.getElementById('portfolio-hero')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
-            className="fixed right-5 top-5 z-50 border-b border-[#D6D6D6] pb-1 font-mono text-[10px] text-[#666666] transition-colors hover:border-[#D52232] hover:text-[#D52232] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D52232] md:right-10 md:top-8 md:text-[11px]"
+            className="absolute right-5 top-5 z-50 border-b border-[#D6D6D6] pb-1 font-mono text-[10px] text-[#666666] transition-colors hover:border-[#9f3469] hover:text-orchid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9f3469] md:right-10 md:top-6 md:text-[11px]"
           >
             Skip to portfolio ↓
           </a>
@@ -195,7 +211,7 @@ export function OpeningSequence({ portfolio }: OpeningSequenceProps) {
               <p
                 aria-hidden={!introVisible}
                 style={{ opacity: annotationOpacity }}
-                className="pointer-events-none mt-6 rotate-[-5deg] font-serif text-[clamp(1.35rem,6vw,2rem)] italic text-[#D52232] sm:absolute sm:bottom-[-4.5rem] sm:left-1/2 sm:mt-0 sm:-translate-x-1/2"
+                className="pointer-events-none mt-6 rotate-[-5deg] font-serif text-[clamp(1.35rem,6vw,2rem)] italic text-orchid sm:absolute sm:bottom-[-4.5rem] sm:left-1/2 sm:mt-0 sm:-translate-x-1/2"
               >
                 Okay, scratch that.
               </p>
@@ -213,7 +229,7 @@ export function OpeningSequence({ portfolio }: OpeningSequenceProps) {
             className="absolute inset-0 z-10 flex items-center justify-center px-5 text-center md:px-10 lg:px-16"
           >
             <p className="max-w-[12ch] font-serif text-[clamp(2.35rem,10.5vw,5.375rem)] leading-[1.04] tracking-tight text-[#171717] md:max-w-[13ch]">
-              Building is getting easier.<br /><em className="font-normal text-[#D52232]">Being original isn't.</em>
+              Building is getting easier.<br /><em className="font-normal text-orchid">Being original isn't.</em>
             </p>
           </div>
 
@@ -228,13 +244,13 @@ export function OpeningSequence({ portfolio }: OpeningSequenceProps) {
             className="absolute inset-0 z-10 flex items-center justify-center px-5 text-center md:px-10 lg:px-16"
           >
             <p className="max-w-[12ch] font-serif text-[clamp(2.35rem,10.5vw,5.375rem)] leading-[1.04] tracking-tight text-[#171717] md:max-w-[13ch]">
-              I like to think differently.<br /><em className="font-normal text-[#D52232]">Then build accordingly.</em>
+              I like to think differently.<br /><em className="font-normal text-orchid">Then build accordingly.</em>
             </p>
           </div>
         </div>
       </div>
 
-      <div id="portfolio-hero" className="relative isolate bg-[#FFFFFF]">
+      <div id="portfolio-hero" className="relative isolate scroll-mt-18 bg-[#FFFFFF]">
         {portfolio}
       </div>
     </>

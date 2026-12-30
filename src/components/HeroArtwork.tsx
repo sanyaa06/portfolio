@@ -32,7 +32,7 @@ export function HeroArtwork() {
   return (
     <figure className="relative flex flex-col" aria-label="Selected project covers">
       <div
-        className="relative min-h-[440px] overflow-hidden border border-[#D6D6D6] bg-[#F4F4F4] p-5 md:p-6"
+        className="relative min-h-[440px] overflow-hidden bg-porcelain p-5 md:p-6"
         onMouseEnter={() => {
           if (!shouldReduceMotion) setIsHovered(true);
         }}
@@ -79,7 +79,7 @@ export function HeroArtwork() {
       </div>
       <figcaption className="mt-2.5 flex items-center justify-between font-mono text-[11px] text-[#666666]">
         <span>Fig. 0.1: Selected projects</span>
-        <span>Editorial composition</span>
+        <span>Publication series</span>
       </figcaption>
     </figure>
   );
